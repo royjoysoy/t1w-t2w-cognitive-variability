@@ -1,0 +1,32 @@
+version: 1
+stage2_commit: 0d717430b6baa7d9d0c1cffc05b4e1e7bac638f3
+candidate: full_sample_M2_HC2_within_scanner_residual_permutation
+CV: {folds: 5, repetitions: 20, preprocessing: training_only, permutation_folds: frozen_observed_outcome_balanced_folds}
+primary_prediction_eligibility: Verio_only_exclusion
+site_exclusion_in_simulation: false
+development:
+  null_datasets_per_scenario: 100
+  scenarios: [homoskedastic_actual_scanners, heteroskedastic_actual_scanners]
+  permutations_per_dataset: 199
+  independent_MC_null_datasets_per_scenario: 1000
+  target_correlation: largest_absolute_frozen_85_ROI_partial_correlation
+  early_stop: any_calibration_criterion_failure
+intermediate: {null_datasets_per_scenario: 500, permutations: 499, independent_MC_per_scenario: 5000}
+final: {null_datasets_per_core_scenario: 1500, permutations: 999, independent_MC_per_core_scenario: 15000}
+final_stress: {datasets_per_scenario: 500, permutations: 499, independent_MC_per_scenario: 5000, scenarios: [homoskedastic_balanced_scanners, heteroskedastic_balanced_scanners, homoskedastic_positive_correlation, heteroskedastic_positive_correlation]}
+power_if_null_calibrated: {datasets_per_effect_per_core_scenario: 100, permutations: 499, CV_delta_targets: [0.005, 0.01, 0.02, 0.05]}
+criteria:
+  alpha_005: two_sided_95_percent_exact_binomial_CI_must_contain_005
+  alpha_001: descriptive_binomial_CI_only_not_a_calibration_anchor
+  null_pvalue_histogram: ten_equal_probability_bins_each_exact_99_percent_simultaneous_Bonferroni_interval_contains_01
+  distribution_shape: paired_block_and_independent_MC_bootstrap_Bonferroni_99_percent_family_intervals_contain_null_for_all_four_metrics_in_both_core_scenarios
+  shape_metrics: [variance_ratio_1, upper_095_quantile_difference_0, upper_099_quantile_difference_0, mean_difference_0]
+  shape_bootstrap_draws: 10000
+  histogram_family_bins: 20
+  shape_family_tests: 8
+  bootstrap_seed: 490001
+  exact_numeric_seed_reproducibility: required
+  training_leakage_failures: 0
+  invalid_permutation_discard_allowed: false
+SESOI: {formal_inference: unavailable_no_validated_margin_procedure, reporting: descriptive_only}
+seed_sequence: {scaffold: 881700, dataset_base: 770000, dataset_stride: 10000, MC_base: 99000000, MC_task_stride: 100}

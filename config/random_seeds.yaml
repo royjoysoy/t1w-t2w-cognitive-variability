@@ -1,0 +1,4 @@
+version: 1
+prediction_repetition_seeds: [17000, 17001, 17002, 17003, 17004, 17005, 17006, 17007, 17008, 17009, 17010, 17011, 17012, 17013, 17014, 17015, 17016, 17017, 17018, 17019]
+simulation_seeds: not_yet_specified_no_simulation_authorized
+permutation_seeds: not_yet_generated_requires_simulation_gate

@@ -1,0 +1,14 @@
+name: T1_T2_ratio
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - scipy
+  - nibabel
+  - matplotlib
+  - pyyaml
+  - pytest
+  - statsmodels
+  - pip
